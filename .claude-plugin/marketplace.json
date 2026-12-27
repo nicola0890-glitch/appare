@@ -1,0 +1,13 @@
+{
+  "name": "appare",
+  "description": "iOS apps without a Mac, for coding agents.",
+  "owner": { "name": "Appare contributors" },
+  "plugins": [
+    {
+      "name": "appare",
+      "source": "./plugins/appare",
+      "description": "Run iOS and iPadOS apps without a Mac, on Windows and in cloud sessions: live view, screenshots, UI tree, taps, diagnostics.",
+      "category": "development"
+    }
+  ]
+}

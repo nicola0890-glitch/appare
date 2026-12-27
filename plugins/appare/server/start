@@ -1,0 +1,23 @@
+#!/bin/sh
+# Starts the Linux program of the plugin, which travels compressed: it is unpacked the first time,
+# beside its fonts, or in a folder of its own where the plugin cannot be written.
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd) || exit 1
+# With its version: a plugin updated in place does not start the one before.
+program=$here/appare-0.6.3
+# $1: where to. Under another name until it is whole: two sessions may start together.
+unpack() {
+  gzip -dc "$here/appare.gz" >"$1.$$" && chmod +x "$1.$$" && [ -x "$1.$$" ] && mv -f "$1.$$" "$1" && return
+  rm -f "$1.$$"
+  return 1
+}
+if [ ! -x "$program" ] && ! { unpack "$program"; } 2>/dev/null; then
+  copy=$(mktemp -d) || exit 1
+  program=$copy/appare-0.6.3
+  unpack "$program" || exit 1
+  # What the program looks for beside itself.
+  ln -s "$here/fonts" "$here/page" "$copy/"
+fi
+# Where it looks for a newer copy of the plugin (ADR-0043).
+APPARE_PLUGIN=$(dirname -- "$here")
+export APPARE_PLUGIN
+exec "$program" "$@"

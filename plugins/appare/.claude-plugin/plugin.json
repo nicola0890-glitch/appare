@@ -1,0 +1,10 @@
+{
+  "name": "appare",
+  "displayName": "Appare",
+  "version": "0.6.3",
+  "description": "Run iOS and iPadOS apps without a Mac, on Windows and in cloud sessions: live view, screenshots, UI tree, taps, diagnostics. Based on SwiftPeek by Michalogene.",
+  "author": { "name": "Appare contributors" },
+  "license": "SEE LICENSE IN LICENSE.md",
+  "icon": "./icon.png",
+  "keywords": ["swift", "swiftui", "preview", "ios", "windows"]
+}
